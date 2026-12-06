@@ -13,34 +13,29 @@ export default async function AccountFormFields({ id }: { id?: string }){
                 <input name="id" type="hidden" defaultValue={ id }/>  
             : null }
             
-            <Stack>
-                <label htmlFor="initialAmount">Saldo inicial</label>
 
                 <Input 
                     defaultValue={ id ? numberToCurrency(account?.initialAmount as Decimal) : "R$ 0,00" } 
                     id="initialAmount"
-                    inputMode="numeric"
+                    label="Saldo inicial"
                     name="initialAmount"
                     required
                     type="text" 
                     variant="currency"
                 />
-            </Stack>
     
-            <Stack>
-                <label htmlFor="name">Nome</label>
         
                 <Input
                     autoComplete="off"
                     defaultValue={ id ? account?.name : '' } 
                     id="name"
+                    label="Nome"
                     maxLength={ 50 } 
                     name="name"
                     placeholder="Ex: Banco do Brasil"
                     required
                     type="text" 
                 />
-            </Stack>
         </>
     );
 }

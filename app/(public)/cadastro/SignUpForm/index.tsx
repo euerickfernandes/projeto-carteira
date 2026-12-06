@@ -3,7 +3,6 @@
 import Button from "@/app/ui/Button";
 import Inline from "@/app/ui/Flexbox/Inline";
 import Input from "@/app/ui/Form/Input";
-import Stack from "@/app/ui/Flexbox/Stack";
 import Form from "@/app/ui/Form";
 import Link from "next/link";
 import { useActionState } from "react";
@@ -15,73 +14,58 @@ export default function SignUpForm() {
     return (
         <Form action={ action }>
             <Inline>
-                <Stack>
-                    <label htmlFor="firstname">Nome</label>
+                <Input
+                    autoComplete="true"
+                    id="firstname"
+                    label="Nome"
+                    maxLength={ 100 }
+                    name="firstname"
+                    required
+                    type="text"
+                />
 
-                    <Input
-                        autoComplete="true"
-                        id="firstname"
-                        maxLength={ 100 }
-                        name="firstname"
-                        required
-                        type="text"
-                    />
-                </Stack>
-
-                <Stack>
-                    <label htmlFor="lastname">Sobrenome</label>
-
-                    <Input
-                        autoComplete="true"
-                        id="lastname"
-                        maxLength={ 100 }
-                        name="lastname"
-                        required
-                        type="text"
-                    />
-                </Stack>
-
-            </Inline>
-
-            <Stack>
-                <label htmlFor="email">E-mail</label>
 
                 <Input
                     autoComplete="true"
-                    id="email"
+                    id="lastname"
+                    label="Sobrenome"
                     maxLength={ 100 }
-                    minLength={ 5 }
-                    name="email"
+                    name="lastname"
                     required
-                    type="email"
+                    type="text"
                 />
-            </Stack>
+            </Inline>
 
-            <Stack>
-                <label htmlFor="password">Senha</label>
+            <Input
+                autoComplete="true"
+                id="email"
+                label="E-mail"
+                maxLength={ 100 }
+                minLength={ 5 }
+                name="email"
+                required
+                type="email"
+            />
 
-                <Input
-                    id="password"
-                    maxLength={ 50 }
-                    minLength={ 8 }
-                    name="password"
-                    required
-                    type="password"
-                />
-            </Stack>
+            <Input
+                id="password"
+                label="Senha"
+                maxLength={ 50 }
+                minLength={ 8 }
+                name="password"
+                required
+                type="password"
+            />
 
-            <Stack>
-                <label htmlFor="confirmPassword">Confirmar Senha</label>
-
-                <Input
-                    id="confirmPassword"
-                    maxLength={ 50 }
-                    minLength={ 8 }
-                    name="confirmPassword"
-                    required
-                    type="password"
-                />
-            </Stack>
+            <Input
+                id="confirmPassword"
+                label="Confirmar Senha"
+                maxLength={ 50 }
+                minLength={ 8 }
+                name="confirmPassword"
+                required
+                type="password"
+            />
 
             <Inline>
                 <Button 

@@ -4,6 +4,7 @@ import CreateCreditCardForm from "./components/CreateCreditCardForm";
 import CreditCardsList from "./components/CreditCardsList";
 import CreditCardsSummary from "./components/CreditCardsSummary";
 import CreditCardFormFields from "./components/CreditCardFormFields";
+import Text from "@/app/ui/Text";
 
 export default function Page() {
     console.log('📃 PAGE - CARTÕES');
@@ -12,7 +13,8 @@ export default function Page() {
         <>
             <Inline align="center" gap="md">
                 <NavigationButton href="/dashboard" />
-                <h1>Cartões de Crédito</h1>
+                
+                <Text as="h1">Cartões de Crédito</Text>
             </Inline>
 
             <CreditCardsSummary />

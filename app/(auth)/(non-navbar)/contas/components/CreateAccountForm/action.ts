@@ -2,7 +2,7 @@
 
 import { createFinancialAccount } from "@/app/data-access/financialAccount";
 import { getUserCount, getUsers } from "@/app/data-access/user";
-import { currencyToNumber } from "@/app/lib/format";
+import { stringToNumber } from "@/app/lib/format";
 import { Decimal } from "@prisma/client/runtime/library";
 import { randomInt } from "crypto";
 import { revalidatePath } from "next/cache";
@@ -17,7 +17,7 @@ export async function createAccountAction(previousState: any, formData: FormData
     const user = (await getUsers())[randomIndex];
 
     await createFinancialAccount({
-       initialAmount: currencyToNumber(initialAmount),
+       initialAmount: stringToNumber(initialAmount),
        name: name,
        user: { connect: user }
     });

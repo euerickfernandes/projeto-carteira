@@ -1,9 +1,7 @@
 'use client';
 
 import Button from "@/app/ui/Button";
-import Stack from "@/app/ui/Flexbox/Stack";
 import Input from "@/app/ui/Form/Input";
-import ToggleInput from "@/app/ui/Form/ToggleInput";
 import React, { useActionState, useState } from "react";
 import { createAccountAction } from "./action";
 import BottomForm from "@/app/ui/BottomForm";
@@ -12,19 +10,19 @@ export default function CreateAccountForm({ children }: { children: React.ReactN
   const [state, action, isPending] = useActionState(createAccountAction, null);
   const [open, setOpen] = useState(false);
 
-  function handleChange(){ setOpen(!open) }
+  function handleChange(){ setOpen(!open); console.log('cliente') }
 
   return (
     <BottomForm action={ action }>
-      <ToggleInput
-          checked={ open }
-          data-toggle
-          id="bottomToggle"
-          fillWidth={ open }
-          icon="add"
-          label="Nova Conta" 
-          onChange={ handleChange }
-          type="checkbox"
+      <Input 
+        checked={ open }
+        data-toggle
+        fillWidth={ open }
+        icon="add"
+        id="toggleInput"
+        label="Adicionar Conta"
+        onChange={ handleChange }
+        type="checkbox"
       />
 
       { children }

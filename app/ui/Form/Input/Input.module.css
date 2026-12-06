@@ -1,0 +1,74 @@
+.label{
+    box-sizing: border-box;
+    color: var(--clr-text);
+    display: flex;
+    font-weight: var(--fw-md);
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%;
+
+    &:has([type="radio"], [type="checkbox"]){
+        align-items: center;
+        background-color: var(--clr-neutral-85);
+        border-radius: .5rem;
+        cursor: pointer;
+        flex-direction: row;
+        gap: .25rem;
+        interpolate-size: allow-keywords;
+        justify-content: center;
+        padding-block: .5rem;
+        padding-inline: 1rem;
+        transition: .3s;
+        transition-property: background-color, width;
+        width: fit-content;
+
+        &.fillWidth{ width: 100%; }
+
+        &:has(input:checked) {
+            background-color: var(--clr-neutral-20);
+            color: var(--clr-neutral-100);
+        }
+        
+        &.icon::before{
+            aspect-ratio: 1;
+            content: '';
+            display: block;
+            width: 1rem;
+        }
+    
+        &.add::before{ background-image: url('../../../../public/icons/add.svg'); }
+        &:has(input:checked).add::before{ background-image: url('../../../../public/icons/add_white.svg'); }
+    
+        &.pending::before{ background-image: url('../../../../public/icons/pending.svg'); }
+        &:has(input:checked).pending::before{ background-image: url('../../../../public/icons/pending_white.svg'); }
+    
+        &.check::before{ background-image: url('../../../../public/icons/check_circle.svg'); }
+        &:has(input:checked).check::before{ background-image: url('../../../../public/icons/check_circle_white.svg'); }
+    }
+}
+
+.input{
+    background-color: var(--clr-neutral-85);
+    border: none;
+    border-radius: .5rem;
+    box-sizing: border-box;
+    color: var(--clr-text);
+    font-size: var(--fs-df);
+    font-weight: var(--fw-md);
+    height: 2.5rem;
+    padding-inline: .75rem;
+    width: 100%;
+
+    &[type="radio"],
+    &[type="checkbox"]{
+        display: none;
+    }
+
+    &.currency{
+        background-color: transparent;
+        height: auto;
+        font-size: var(--fs-lg);
+        font-weight: var(--fw-sb);
+        padding: 0;
+    }
+}

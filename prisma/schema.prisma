@@ -59,6 +59,7 @@ model FinancialTransaction {
   sourceAccountId String?
 
   amount      Decimal
+  date DateTime
   description String
   paidAt  DateTime?
   type        TransactionType

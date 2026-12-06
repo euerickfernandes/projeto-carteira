@@ -1,6 +1,6 @@
 import { Decimal } from "@prisma/client/runtime/library";
 
-export function currencyToNumber(value: string): number{
+export function stringToNumber(value: string): number{
     return Number(value.replace(/\D/g, '')) / 100
 }
 

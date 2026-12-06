@@ -1,7 +1,7 @@
 'use server'
 
 import { updateFinancialAccount } from "@/app/data-access/financialAccount";
-import { currencyToNumber } from "@/app/lib/format";
+import { stringToNumber } from "@/app/lib/format";
 import { revalidatePath } from "next/cache";
 
 export async function editAccountAction(previousState: any, formData: FormData) {
@@ -13,7 +13,7 @@ export async function editAccountAction(previousState: any, formData: FormData) 
     const name = formData.get('name') as string;
 
     await updateFinancialAccount(id, {
-        initialAmount: currencyToNumber(initialAmount),
+        initialAmount: stringToNumber(initialAmount),
         name: name,
     });
 

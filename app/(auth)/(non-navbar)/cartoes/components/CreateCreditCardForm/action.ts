@@ -2,7 +2,7 @@
 
 import { createFinancialAccount } from "@/app/data-access/financialAccount";
 import { getUserCount, getUsers } from "@/app/data-access/user";
-import { currencyToNumber } from "@/app/lib/format";
+import { stringToNumber } from "@/app/lib/format";
 import { randomInt } from "crypto";
 import { revalidatePath } from "next/cache";
 
@@ -21,7 +21,7 @@ export async function createCreditCardAction(previousState: any, formData: FormD
        closesAt: Number(closesAt),
        expiresAt: Number(expiresAt),
        initialAmount: 0,
-       limit: currencyToNumber(limit),
+       limit: stringToNumber(limit),
        name: name,
        user: { connect: user }
     });

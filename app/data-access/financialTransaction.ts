@@ -9,6 +9,13 @@ export async function createFinancialTransaction(financialTransaction: Prisma.Fi
     });
 }
 
+export async function getFinancialTransaction(id: string) {
+    console.log('💾 DAL GET FINANCIAL TRANSACTION');
+
+    return await prisma.financialTransaction.findUnique({
+        where: { id: id }
+    });
+}
 
 export async function getFinancialTransactions() {
     console.log('💾 DAL GET FINANCIAL TRANSACTIONS');

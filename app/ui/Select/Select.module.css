@@ -1,0 +1,22 @@
+.label{
+    box-sizing: border-box;
+    color: var(--clr-text);
+    display: flex;
+    font-weight: var(--fw-md);
+    flex-direction: column;
+    gap: .5rem;
+    width: 100%;
+}
+
+.select{
+    background-color: var(--clr-neutral-85);
+    border: none;
+    border-radius: .5rem;
+    box-sizing: border-box;
+    color: var(--clr-text);
+    font-size: var(--fs-df);
+    font-weight: var(--fw-md);
+    height: 2.5rem;
+    padding-inline: .75rem;
+    width: 100%;
+}

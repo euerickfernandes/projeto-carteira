@@ -3,6 +3,8 @@
     bottom: var(--navbar-height);
     box-sizing: border-box;
     left: 0;
+    max-height: calc(100% - var(--navbar-height) - 2rem);
+    overflow-y: auto;
     padding-block: .75rem;
     padding-inline: 1rem;
     position: fixed;
@@ -15,7 +17,7 @@
 
     :has(> [data-toggle]){ align-self: flex-end; }
 
-    > :not(:has(> [data-toggle])){ pointer-events: none; }
+    /* :not(:has([data-toggle])){ pointer-events: none; } */
 
     &:has([data-toggle]:checked){
         transform: translateY(0);
