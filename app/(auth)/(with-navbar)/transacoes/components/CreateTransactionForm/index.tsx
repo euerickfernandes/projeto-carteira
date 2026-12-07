@@ -10,7 +10,7 @@ export default function CreateTransactionForm({ children }: { children: React.Re
   const [state, action, isPending] = useActionState(createTransactionAction, null);
   const [open, setOpen] = useState(false);
 
-  function handleChange(){ setOpen(!open); console.log('cliente') }
+  function handleChange(){ setOpen(!open); }
 
   return (
     <BottomForm action={ action }>

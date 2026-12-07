@@ -10,7 +10,7 @@ export default function CreateAccountForm({ children }: { children: React.ReactN
   const [state, action, isPending] = useActionState(createAccountAction, null);
   const [open, setOpen] = useState(false);
 
-  function handleChange(){ setOpen(!open); console.log('cliente') }
+  function handleChange(){ setOpen(!open); }
 
   return (
     <BottomForm action={ action }>
