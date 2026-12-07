@@ -4,7 +4,7 @@
     box-sizing: border-box;
     left: 0;
     max-height: calc(100% - var(--navbar-height) - 2rem);
-    overflow-y: auto;
+    
     padding-block: .75rem;
     padding-inline: 1rem;
     position: fixed;
@@ -17,11 +17,9 @@
 
     :has(> [data-toggle]){ align-self: flex-end; }
 
-    /* :not(:has([data-toggle])){ pointer-events: none; } */
-
     &:has([data-toggle]:checked){
+        overflow-y: auto;
         transform: translateY(0);
 
-        > :not(:has(> [data-toggle])){ pointer-events: initial; }
     }
 }

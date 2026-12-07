@@ -43,8 +43,8 @@ model FinancialTransaction {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  category   FinancialTransactionCategory? @relation(fields: [categoryId], references: [id])
-  categoryId String?
+  category   FinancialTransactionCategory @relation(fields: [categoryId], references: [id])
+  categoryId String
 
   destinationAccount   FinancialAccount? @relation("DestinationAccount", fields: [destinationAccountId], references: [id])
   destinationAccountId String?

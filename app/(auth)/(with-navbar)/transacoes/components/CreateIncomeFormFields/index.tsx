@@ -6,16 +6,16 @@ import { getFinancialTransaction } from "@/app/data-access/financialTransaction"
 import { numberToCurrency } from "@/app/lib/format";
 import { Decimal } from ".prisma/client/runtime/library";
 
-type IncomeFormFieldsProps = TransactionFieldsControllerProps & { 
+type CreateIncomeFormFieldsProps = TransactionFieldsControllerProps & { 
     mode: TransactionMode;
 };
 
-export default function IncomeFormFields({
+export default function CreateIncomeFormFields({
     accounts,
     categories,
     mode,
     today
-}: IncomeFormFieldsProps){
+}: CreateIncomeFormFieldsProps){
     
     return(
         <>
@@ -73,6 +73,27 @@ export default function IncomeFormFields({
                 required
                 type="text" 
             />
+
+            <Inline>
+                <Input
+                    defaultChecked
+                    icon="pending"
+                    id="pending"
+                    label="Pendente"
+                    name="status"
+                    type="radio"
+                    value="pending"
+                />
+
+                <Input
+                    icon="check"
+                    id="paid"
+                    label="Pago"
+                    name="status"
+                    type="radio"
+                    value="paid"
+                />
+            </Inline>
         </>
     )
 }

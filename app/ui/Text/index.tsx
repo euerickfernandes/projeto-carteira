@@ -6,7 +6,7 @@ type TextProps = {
     as?: keyof JSX.IntrinsicElements
     children: React.ReactNode
     className?: string 
-    size?: 'sm' | 'fd' | 'md' | 'lg'
+    size?: 'sm' | 'df' | 'md' | 'lg'
     weight?: 'regular' | 'medium' | 'semiBold'
 }
 
@@ -15,7 +15,7 @@ export default function Text({
     as: Component = 'p',
     children,
     className,
-    size = 'fd',
+    size = 'df',
     weight = 'regular',
 }: TextProps){
     const textClassName = `

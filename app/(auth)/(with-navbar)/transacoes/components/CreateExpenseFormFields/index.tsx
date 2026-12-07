@@ -2,20 +2,17 @@ import Inline from "@/app/ui/Flexbox/Inline";
 import Input from "@/app/ui/Form/Input";
 import Select from "@/app/ui/Select";
 import { TransactionFieldsControllerProps, TransactionMode } from "../TransactionFieldsController";
-import { getFinancialTransaction } from "@/app/data-access/financialTransaction";
-import { numberToCurrency } from "@/app/lib/format";
-import { Decimal } from ".prisma/client/runtime/library";
 
-type ExpenseFormFieldsProps = TransactionFieldsControllerProps & { 
+type CreateExpenseFormFieldsProps = TransactionFieldsControllerProps & { 
     mode: TransactionMode;
 };
 
-export default function ExpenseFormFields({
+export default function CreateExpenseFormFields({
     accounts,
     categories,
     mode,
     today
-}: ExpenseFormFieldsProps){
+}: CreateExpenseFormFieldsProps){
     
     return(
         <>
@@ -119,7 +116,7 @@ export default function ExpenseFormFields({
                     icon="pending"
                     id="pending"
                     label="Pendente"
-                    name="transactionStatus"
+                    name="status"
                     type="radio"
                     value="pending"
                 />
@@ -128,7 +125,7 @@ export default function ExpenseFormFields({
                     icon="check"
                     id="paid"
                     label="Pago"
-                    name="transactionStatus"
+                    name="status"
                     type="radio"
                     value="paid"
                 />

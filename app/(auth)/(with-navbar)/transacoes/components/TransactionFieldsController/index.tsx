@@ -4,9 +4,9 @@ import Inline from "@/app/ui/Flexbox/Inline";
 import Input from "@/app/ui/Form/Input";
 import { FinancialAccount, FinancialTransaction, FinancialTransactionCategory, TransactionType } from "@prisma/client";
 import { useState } from "react";
-import ExpenseFormFields from "../ExpenseFormFields";
-import IncomeFormFields from "../IncomeFormFields";
-import TransferFormFields from "../TransferFormFields";
+import CreateExpenseFormFields from "../CreateExpenseFormFields";
+import CreateIncomeFormFields from "../CreateIncomeFormFields";
+import CreateTransferFormFields from "../CreateTransferFormFields";
 
 export type TransactionFieldsControllerProps = {
     accounts: Pick<FinancialAccount, "id" | "name">[];
@@ -21,14 +21,14 @@ export default function TransactionFieldsController({
     categories,
     today,
 }: TransactionFieldsControllerProps){
-    const [type, setType] = useState<TransactionType>("EXPENSE");
+    const [type, setType] = useState<TransactionType>(TransactionType.EXPENSE);
 
     const [mode, setMode] = useState<TransactionMode>("SINGLE");
 
     function handleTypeChange(newType: TransactionType){
         setType(newType);
 
-        if(newType === "INCOME" && mode === "INSTALLMENT")
+        if(newType === TransactionType.INCOME && mode === "INSTALLMENT")
             setMode("SINGLE");
         
     }
@@ -37,37 +37,40 @@ export default function TransactionFieldsController({
         <>
             <Inline wrap>
                 <Input
-                    checked={type === "EXPENSE"}
+                    checked={type === TransactionType.EXPENSE}
                     icon="add"
                     id="expense"
                     label="Despesa"
                     name="type"
-                    onChange={()=>handleTypeChange("EXPENSE")}
+                    onChange={()=>handleTypeChange(TransactionType.EXPENSE)}
                     type="radio"
+                    value={ TransactionType.EXPENSE }
                 />
 
                 <Input
-                    checked={type === "INCOME"}
+                    checked={type === TransactionType.INCOME}
                     icon="add"
                     id="income"
                     label="Receita"
                     name="type"
-                    onChange={()=>handleTypeChange("INCOME")}
+                    onChange={()=>handleTypeChange(TransactionType.INCOME)}
                     type="radio"
+                    value={ TransactionType.INCOME }
                 />
 
                 <Input
-                    checked={type === "TRANSFER"}
+                    checked={type === TransactionType.TRANSFER}
                     icon="add"
                     id="transfer"
                     label="Transferência"
                     name="type"
-                    onChange={()=>handleTypeChange("TRANSFER")}
+                    onChange={()=>handleTypeChange(TransactionType.TRANSFER)}
                     type="radio"
+                    value={ TransactionType.TRANSFER }
                 />
             </Inline>
 
-            {type !== "TRANSFER" ? 
+            {type !== TransactionType.TRANSFER ? 
                 <Inline>
                     <Input
                         checked={mode === "SINGLE"}
@@ -76,6 +79,7 @@ export default function TransactionFieldsController({
                         name="mode"
                         onChange={ ()=>{ setMode("SINGLE") } }
                         type="radio"
+                        value="SINGLE"
                     />
 
                     <Input
@@ -85,6 +89,7 @@ export default function TransactionFieldsController({
                         name="mode"
                         onChange={ ()=>{ setMode("FIXED") } }
                         type="radio"
+                        value="FIXED"
                     />
 
                     {type !== "INCOME" ? 
@@ -95,13 +100,14 @@ export default function TransactionFieldsController({
                             name="mode"
                             onChange={ ()=>{ setMode("INSTALLMENT") } }
                             type="radio"
+                            value="INSTALLMENT"
                         /> : null
                     }
                 </Inline> : null
             }
 
-            {type === "EXPENSE" ? 
-                <ExpenseFormFields 
+            {type === TransactionType.EXPENSE ? 
+                <CreateExpenseFormFields 
                     mode={ mode }
                     accounts={ accounts }
                     categories={ categories }
@@ -109,8 +115,8 @@ export default function TransactionFieldsController({
                 /> : null
             }
 
-            {type === "INCOME" ? 
-                <IncomeFormFields 
+            {type === TransactionType.INCOME ? 
+                <CreateIncomeFormFields 
                     mode={ mode }
                     accounts={ accounts }
                     categories={ categories }
@@ -118,8 +124,8 @@ export default function TransactionFieldsController({
                 /> : null
             }
 
-            {type === "TRANSFER" ? 
-                <TransferFormFields 
+            {type === TransactionType.TRANSFER ? 
+                <CreateTransferFormFields 
                     accounts={ accounts }
                     today={ today }
                 /> : null

@@ -6,14 +6,14 @@ import { getFinancialTransaction } from "@/app/data-access/financialTransaction"
 import { numberToCurrency } from "@/app/lib/format";
 import { Decimal } from ".prisma/client/runtime/library";
 
-type TransferFormFieldsProps = Omit<TransactionFieldsControllerProps, "categories"> & { 
+type CreateTransferFormFieldsProps = Omit<TransactionFieldsControllerProps, "categories"> & { 
     id?: string;
 };
 
-export default function TransferFormFields({
+export default function CreateTransferFormFields({
     accounts,
     today
-}: TransferFormFieldsProps){
+}: CreateTransferFormFieldsProps){
     
     return(
         <>

@@ -1,39 +1,46 @@
 'use server'
 
-import { createFinancialAccount } from "@/app/data-access/financialAccount";
-import { getUserCount, getUsers } from "@/app/data-access/user";
+import { createFinancialTransaction } from "@/app/data-access/financialTransaction";
 import { stringToNumber } from "@/app/lib/format";
-import { randomInt } from "crypto";
+import { TransactionType } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 
-// export async function createCreditCardAction(previousState: any, formData: FormData){
-//     console.log('🔁 ACTION - CREATE CREDIT CARD');
-    
-//     const limit = formData.get('limit') as string;
-//     const closesAt = formData.get('closesAt') as string;
-//     const expiresAt = formData.get('expiresAt') as string;
-//     const name = formData.get('name') as string;
-
-//     const randomIndex = randomInt(0, await getUserCount());
-//     const user = (await getUsers())[randomIndex];
-
-//     await createFinancialAccount({
-//        closesAt: Number(closesAt),
-//        expiresAt: Number(expiresAt),
-//        initialAmount: 0,
-//        limit: stringToNumber(limit),
-//        name: name,
-//        user: { connect: user }
-//     });
-
-//     revalidatePath('/cartoes');
-//     revalidatePath('/');
-
-//     return { success: true }
-// }
-
 export async function createTransactionAction(previousState: any, formData: FormData){
-    console.log('🔄️ ACTION - CREATE CREDIT CARD');
+    console.log('🔄️ ACTION - CREATE TRANSACTION CARD');
+
+    const type = formData.get('type') as TransactionType;
+    const mode = formData.get('mode') as string;
+    console.log(type, mode);
+    
+    if(mode !== "SINGLE")
+        return { success: true };
+    
+    const amount = formData.get('amount') as string;
+    const date = formData.get('date') as string;
+    const description = formData.get('description') as string;
+    
+    console.log(amount, date, description);
+    
+    if(type === "TRANSFER")
+        return { success: true };
+        
+    const accountId = formData.get('account') as string;
+    const categoryId = formData.get('category') as string;
+    const status = formData.get('status') as string;
+
+    console.log(accountId, categoryId, status);
+
+    await createFinancialTransaction({
+        amount: stringToNumber(amount),
+        category: { connect: { id: categoryId } },
+        date: new Date(date),
+        description,
+        paidAt: status === 'paid' ? new Date(date) : null,  
+        sourceAccount : { connect: { id: accountId } },
+        type
+    });
+
+    revalidatePath('/transacoes');
 
     return { success: true };
 }
