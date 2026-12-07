@@ -29,9 +29,9 @@ export default async function Page({
 
             <CreditCardsSummary id={ creditCard.id }/>
             
-            <EditTransactionForm>
+            {/* <EditTransactionForm>
                 <CreditCardFormFields id={ creditCard.id } />
-            </EditTransactionForm>
+            </EditTransactionForm> */}
         </>
     );
 }
